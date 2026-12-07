@@ -42,6 +42,7 @@ GoRouter router(Ref ref) {
         pageBuilder: (context, state) => CupertinoPage(
           child: CommonNavigationView(
             path: "Home",
+            pageTitle: "Songs",
             child: SongListView(databaseKey: state.uri.fragment),
           ),
         ),
@@ -73,6 +74,7 @@ GoRouter router(Ref ref) {
         pageBuilder: (context, state) => CupertinoPage(
           child: CommonNavigationView(
             path: "Settings",
+            pageTitle: "Settings",
             child: const SettingsView(),
           ),
         ),

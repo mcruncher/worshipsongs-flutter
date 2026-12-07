@@ -47,6 +47,13 @@ dev_dependencies:
 flutter:
   uses-material-design: true
 
+  fonts:
+    - family: Figtree
+      fonts:
+        - asset: "assets/fonts/Figtree-Light.ttf"
+        - asset: "assets/fonts/Figtree-Medium.ttf"
+        - asset: "assets/fonts/Figtree-Bold.ttf"
+
   assets:
     - "assets/db/songs_tamil.sqlite"
     - "assets/db/songs_english.sqlite"

@@ -31,14 +31,12 @@ class LyricsView extends ConsumerWidget {
               (index) => verseOrdering.entries.elementAt(index - 1),
             );
           } else {
-            buildListView = _buildLyricView(
-              ordering.length + 1,
-              data.title,
-              (index) {
-                var key = ordering[index - 1];
-                return MapEntry(key, verseOrdering[key]!);
-              },
-            );
+            buildListView = _buildLyricView(ordering.length + 1, data.title, (
+              index,
+            ) {
+              var key = ordering[index - 1];
+              return MapEntry(key, verseOrdering[key]!);
+            });
           }
 
           return buildListView;
@@ -71,8 +69,12 @@ class LyricsView extends ConsumerWidget {
     );
   }
 
-  Text _buildSongName(String songName) =>
-      Text(songName, style: _themeData.textTheme.titleMedium);
+  Text _buildSongName(String songName) => Text(
+    songName,
+    style: _themeData.textTheme.titleMedium?.copyWith(
+      fontWeight: FontWeight.bold,
+    ),
+  );
 
   Column _buildLyricContainer(String section, String content) {
     String code = section[0];

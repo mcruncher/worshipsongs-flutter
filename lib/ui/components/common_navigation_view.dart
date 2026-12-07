@@ -96,7 +96,7 @@ class CommonNavigationView extends StatelessWidget {
     style: TextStyle(
       fontSize: 9,
       color: activeWhite,
-      fontWeight: isCurrentPage(page) ? FontWeight.bold : FontWeight.w400,
+      fontWeight: isCurrentPage(page) ? FontWeight.bold : FontWeight.normal,
     ),
   );
 

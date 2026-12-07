@@ -95,5 +95,5 @@ class _CardView extends StatelessWidget {
   }
 
   Text buildCardTitle(BuildContext context) =>
-      Text(_song.title, style: Theme.of(context).textTheme.labelMedium);
+      Text(_song.title, style: Theme.of(context).textTheme.bodyMedium);
 }

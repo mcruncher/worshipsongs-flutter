@@ -12,6 +12,7 @@ final ThemeData defaultLightTheme = _buildTheme(brightness: Brightness.light);
 final ThemeData defaultDarkTheme = _buildTheme(brightness: Brightness.dark);
 
 ThemeData _buildTheme({required Brightness brightness}) => ThemeData(
+  fontFamily: "Figtree",
   brightness: brightness,
   iconTheme: _iconThemeData(),
   iconButtonTheme: _iconButtonThemeData(),
