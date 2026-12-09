@@ -28,15 +28,16 @@ class LyricsView extends ConsumerWidget {
             buildListView = _buildLyricView(
               verseOrdering.length + 1,
               data.title,
+              data.authors,
               (index) => verseOrdering.entries.elementAt(index - 1),
             );
           } else {
-            buildListView = _buildLyricView(ordering.length + 1, data.title, (
-              index,
-            ) {
+            buildListView = _buildLyricView(ordering.length + 1, data.title, data.authors,
+              (index) {
               var key = ordering[index - 1];
               return MapEntry(key, verseOrdering[key]!);
-            });
+            },
+            );
           }
 
           return buildListView;
@@ -50,6 +51,7 @@ class LyricsView extends ConsumerWidget {
   ListView _buildLyricView(
     int itemCount,
     String songName,
+    List<String>? authors,
     MapEntry<String, String> Function(int index) mapEntryFunction,
   ) {
     return ListView.builder(
@@ -59,7 +61,14 @@ class LyricsView extends ConsumerWidget {
           return Container(
             padding: const EdgeInsets.only(left: 12, bottom: 10),
             alignment: AlignmentGeometry.topLeft,
-            child: _buildSongName(songName),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildSongName(songName),
+                if (authors != null && authors.isNotEmpty)
+                  _buildAuthors(authors),
+              ],
+            ),
           );
         } else {
           var mapEntry = mapEntryFunction.call(index);
@@ -68,6 +77,9 @@ class LyricsView extends ConsumerWidget {
       },
     );
   }
+
+  Text _buildAuthors(List<String> authors) =>
+    Text(authors.join(", "), style: _themeData.textTheme.bodySmall);
 
   Text _buildSongName(String songName) => Text(
     songName,

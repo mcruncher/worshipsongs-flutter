@@ -73,6 +73,7 @@ void main() {
             "c1": "You are the way, the truth and the life I live by faith and not by sight for You We're livin' all for You",
           },
           verseOrdering: ["v1", "o1", "p1", "v2", "o2", "p1", "c1", "p1", "c1"],
+          authors: [],
         ),
       );
     });

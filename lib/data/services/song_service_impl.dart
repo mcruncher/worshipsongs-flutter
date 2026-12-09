@@ -24,4 +24,12 @@ class SongServiceImpl implements SongService {
         where: "title LIKE ?",
         whereArgs: ['%$name%']
       );
+
+  @override
+  Future<List<Map<String, Object?>>> getAuthorsNameBySongId(int songId) async =>
+      (await _database).rawQuery(
+        "SELECT DISTINCT a.display_name FROM authors a "
+        "JOIN authors_songs s ON s.author_id = a.id WHERE s.song_id = ?",
+        [songId],
+      );
 }
