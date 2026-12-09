@@ -98,5 +98,22 @@ void main() {
         {"id": 1, "title": "A Sinner Saved By Grace"},
       ]);
     });
+
+    test("Get authors by song id", () async {
+      // setup
+      when((database as MockDatabase).rawQuery(any, any)).thenAnswer(
+            (_) async => [
+          {"display_name": "Don Moen"},
+        ],
+      );
+
+      // when
+      var authors = await songService.getAuthorsNameBySongId(1);
+
+      // then
+      expect(authors, [
+        {"display_name": "Don Moen"},
+      ]);
+    });
   });
 }

@@ -26,11 +26,13 @@ class SongRepositoryImpl implements SongRepository {
   @override
   Future<Song> findByIdWithLyrics(int id) async {
     var song = (await _viewSongService.getSongByIdWithLyrics(id)).first;
+    var authors = (await _viewSongService.getAuthorsNameBySongId(id));
     return Song(
       id: int.parse(song["id"].toString()),
       title: song["title"].toString(),
       verses: LyricsParser.getVerses(song),
       verseOrdering: LyricsParser.getOrdering(song),
+      authors: authors.map((e) => e["display_name"].toString()).toList(),
     );
   }
 

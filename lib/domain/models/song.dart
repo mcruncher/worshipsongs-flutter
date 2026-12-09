@@ -8,4 +8,5 @@ class Song({
   required final String title,
   final Map<String, String>? verses,
   final List<String>? verseOrdering,
+  final List<String>? authors,
 }) with _$Song;

@@ -64,5 +64,35 @@ void main() {
         Song(id: 4, title: "baz song"),
       ]);
     });
+
+    test("findByIdWithLyrics", () async {
+      // setup
+      when(songService.getSongByIdWithLyrics(1)).thenAnswer(
+            (_) async => [
+          {
+            "id": 1,
+            "title": "Test song",
+            "verse_order": "v1",
+            "lyrics":
+            '<?xml version=\'1.0\' encoding=\'UTF-8\'?> '
+                '<song version="1.0"><lyrics>'
+                '<verse label="1" type="v"><![CDATA[Some lyrics]]></verse>'
+                '</lyrics></song>',
+          },
+        ],
+      );
+      when(songService.getAuthorsNameBySongId(1)).thenAnswer(
+            (_) async => [
+          {"display_name": "Don Moen"},
+          {"display_name": "Hillsong Worship"},
+        ],
+      );
+
+      // when
+      var song = await songRepositoryImpl.findByIdWithLyrics(1);
+
+      // then
+      expect(song.authors, ["Don Moen", "Hillsong Worship"]);
+    });
   });
 }
